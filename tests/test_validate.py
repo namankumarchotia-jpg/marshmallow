@@ -27,6 +27,7 @@ from marshmallow import ValidationError, validate
         "http://[2001:db8::ff00:42]:8329",
         "http://[2001::1]:8329",
         "http://www.example.com:8000/foo",
+        "https://example.com:65535",
         "http://user@example.com",
         "http://user:pass@example.com",
         "http://:pass@example.com",
@@ -69,6 +70,9 @@ def test_url_absolute_valid(valid_url):
         "http://^@example.com",
         "http://%0G@example.com",
         "http://%@example.com",
+        "https://example.com:65536",
+        "https://example.com:99999",
+        "https://[::1]:99999/",
     ],
 )
 def test_url_absolute_invalid(invalid_url):

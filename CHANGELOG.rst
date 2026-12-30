@@ -14,6 +14,11 @@ Features:
 - Catch overflow inputs in `_TemporalField` (timestamp and RFC formats)
   (:pr:`3141`).
 
+Bug fixes:
+
+- Reject URLs with a port above 65535 in `marshmallow.validate.URL`
+  (:issue:`3188`).
+
 4.4.0 (2026-11-03)
 ------------------
 

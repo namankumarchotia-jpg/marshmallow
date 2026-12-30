@@ -6,6 +6,7 @@ import re
 import typing
 from abc import ABC, abstractmethod
 from operator import attrgetter
+from urllib.parse import urlsplit
 
 from marshmallow.exceptions import ValidationError
 
@@ -240,6 +241,13 @@ class URL(Validator):
 
         if not matched:
             raise ValidationError(message)
+
+        # The regex only checks that the port is numeric; reject ports
+        # outside the valid 0-65535 range.
+        try:
+            urlsplit(value).port
+        except ValueError:
+            raise ValidationError(message) from None
 
         return value
 
